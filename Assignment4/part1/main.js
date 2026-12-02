@@ -24,7 +24,7 @@ const places = ["the soup kitchen", "Disneyland", "The White house"]
 // spontaneously combusted
 // melted into a puddle on the sidewalk
 // turned into a slug and slithered away
-const actions = ["spontaneously combusted", "melted the sidewalk", "turned into a slug and slithered away"]
+const actions = ["spontaneously combusted", "melted into a puddle on the sidewalk", "turned into a slug and slithered away"]
 // Partial return random string function
 
 function returnRandomStoryString() {
@@ -43,7 +43,7 @@ function returnRandomStoryString() {
 generateBtn.addEventListener("click", generateStory);
 
 function generateStory() {
-  let newStory = randomStoryString()
+  let newStory = returnRandomStoryString();
   if (customName.value !== "") {
     const name = customName.value;
     newStory = newStory.replace("Bob", name);
