@@ -21,7 +21,7 @@ for(const image of images) {
     newImage.tableIndex = "0";
     thumbBar.appendChild(newImage);
 
-    new.addEventListener("click", updateDisplayedImage);
+    newImage.addEventListener("click", updateDisplayedImage);
 }
 
 function updateDisplayedImage(e){
