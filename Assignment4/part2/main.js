@@ -1,7 +1,6 @@
 
 const displayedImage = document.querySelector(".displayed-img");
 const thumbBar = document.querySelector(".thumb-bar");
-
 const btn = document.querySelector("button");
 const overlay = document.querySelector(".overlay");
 
@@ -16,8 +15,8 @@ const images = [
 const baseURL = "Documents/INFT1206SEM2/Assignment4/part2/images/"
 
 for(const image of images) {
-    const newImage = DocumentFragment.createElemnt("img");
-    newImage.src = baseURl{image.filename};
+    const newImage = document.createElemnt("img");
+    newImage.src = baseURl + image.filename;
     newImage.alt = image.alt;
     newImage.tableIndex = "0";
     thumbBar.appendChild(newImage);
@@ -31,8 +30,8 @@ function updateDisplayedImage(e){
 }
 
 BroadcastChannel.addEventListener("click", () =>{
-    if (btn.classList.contains('dark')){
-        btn.textContent = "lighten";
+    if (btn.classList.contains("dark")){
+        btn.textContent = "Lighten";
         overlay.computedStyleMap.backgroundColor = "rgb(0 0 0 / 0.5";
     } else {
         btn.textContent = "Darken";
