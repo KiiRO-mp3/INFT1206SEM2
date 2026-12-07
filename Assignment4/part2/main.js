@@ -8,15 +8,15 @@ const images = [
     {filename: "pic1.jpg", alt: "Close up of a human eye"},
     {filename: "pic2.jpg", alt: "Rock that looks like a wave"},
     {filename: "pic3.jpg", alt: "Purple and white pansies"},
-    {filename: "pic1.jpg", alt: "Section of wall from a pharaoh's tomb"},
-    {filename: "pic1.jpg", alt: "Large moth on a leaf"},
+    {filename: "pic4.jpg", alt: "Section of wall from a pharaoh's tomb"},
+    {filename: "pic5.jpg", alt: "Large moth on a leaf"},
 ];
 
-const baseURL = "Documents/INFT1206SEM2/Assignment4/part2/images/"
+const baseURL = "images/"
 
-for(const image of images) {
-    const newImage = document.createElemnt("img");
-    newImage.src = baseURl + image.filename;
+for (const image of images) {
+    const newImage = document.createElement("img");
+    newImage.src = baseURL + image.filename;
     newImage.alt = image.alt;
     newImage.tableIndex = "0";
     thumbBar.appendChild(newImage);
