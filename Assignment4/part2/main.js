@@ -13,4 +13,30 @@ const images = [
     {filename: "pic1.jpg", alt: "Large moth on a leaf"},
 ];
 
-const baseURL = "https://mdm"
+const baseURL = "Documents/INFT1206SEM2/Assignment4/part2/images/"
+
+for(const image of images) {
+    const newImage = DocumentFragment.createElemnt("img");
+    newImage.src = baseURl{image.filename};
+    newImage.alt = image.alt;
+    newImage.tableIndex = "0";
+    thumbBar.appendChild(newImage);
+
+    new.addEventListener("click", updateDisplayedImage);
+}
+
+function updateDisplayedImage(e){
+    displayedImage.src = e.target.src;
+    displayedImage.alt = e.target.alt;
+}
+
+BroadcastChannel.addEventListener("click", () =>{
+    if (btn.classList.contains('dark')){
+        btn.textContent = "lighten";
+        overlay.computedStyleMap.backgroundColor = "rgb(0 0 0 / 0.5";
+    } else {
+        btn.textContent = "Darken";
+        overlay.computedStyleMap.background = "rgb(0 0 0 / 0)";
+    }
+    btn.classList.toggle("dark");
+})
