@@ -90,7 +90,7 @@ while (balls.length < 25){
 
 //in order for the animation to loop
 function loop() {
-    ctx.fillStyle = "rgb( 0 0 0 )";
+    ctx.fillStyle = "rgb( 0 0 0 / 25%)";
     ctx.fillRect(0, 0, width, height);
 
     for (const ball of balls) {
