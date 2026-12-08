@@ -11,20 +11,14 @@ const height = (canvas.height = window.innerHeight);
 function random(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
+// function to generate random color
 function randomRGB() {
   return `rgb(${random(0, 255)},${random(0, 255)},${random(0, 255)})`;
 }
-// function to generate random color
-function randomRGB(){
-    const red = random(0, 255)
-    const blue = random(0, 255)
-    const green = random(0, 255)
-    return "rgb(" + red + "," + green + blue + ")"}
 
 // now to define said balls hehe
 class Ball {
-    constructor( x,y velX, velY, color, size) { 
+    constructor( x, y, velX, velY, color, size) { 
         this.x = x;
         this.y = y;
         this.velX = velX;
@@ -35,7 +29,7 @@ class Ball {
 
     draw(){
         ctx.beginPath();
-        ctx.fillstyle = this.color;
+        ctx.fillStyle = this.color;
         ctx.arc(this.x,this.y,this.size,0, 2 * Math.PI);
         ctx.fill();
     }
@@ -43,14 +37,13 @@ class Ball {
     update(){
         if (this.x + this.size >= width) {
             this.velX = -Math.abs(this.velX);
-
         }
 
         if (this.x - this.size <= 0){
             this.velX = Math.abs(this.velX);
         }
 
-        if (this.y - this.size >= height){
+        if (this.y + this.size >= height){
             this.velY = Math.abs(this.velY);
         }
         if (this.y - this.size <=0) {
@@ -58,14 +51,14 @@ class Ball {
         }
             
 
-        this.x += this.velX
-        this.y += this.velY
+        this.x += this.velX;
+        this.y += this.velY;
     }
     collisonDetect(){
         for (const ball of balls) {
             if (!(this === ball)){
                 const dx = this.x - ball.x;
-                const dy = this.y - ball.y:
+                const dy = this.y - ball.y;
                 const distance = math.sqrt(dx * dx + dy * dy);
 
                 fi (distance < this.size + ball.size){
