@@ -44,7 +44,7 @@ class Ball {
         }
 
         if (this.y + this.size >= height){
-            this.velY = Math.abs(this.velY);
+            this.velY = -Math.abs(this.velY);
         }
         if (this.y - this.size <=0) {
             this.velY = Math.abs(this.velY);
@@ -54,15 +54,15 @@ class Ball {
         this.x += this.velX;
         this.y += this.velY;
     }
-    collisonDetect(){
+    collisionDetect(){
         for (const ball of balls) {
             if (!(this === ball)){
                 const dx = this.x - ball.x;
                 const dy = this.y - ball.y;
-                const distance = math.sqrt(dx * dx + dy * dy);
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                fi (distance < this.size + ball.size){
-                    ball.color = this.color = randomRGB():
+                if (distance < this.size + ball.size){
+                    ball.color = this.color = randomRGB();
                 
                 }
             }
@@ -80,7 +80,7 @@ while (balls.length < 25){
         random(0 + size, height - size),
         random(-7, 7),
         random(-7,7),
-        randomRGB,
+        randomRGB(),
         size,
     );
 
@@ -90,13 +90,13 @@ while (balls.length < 25){
 
 //in order for the animation to loop
 function loop() {
-    ctx.fillStyle = "rgb( 0 0 0 / 0.25)";
+    ctx.fillStyle = "rgb( 0 0 0 )";
     ctx.fillRect(0, 0, width, height);
 
     for (const ball of balls) {
         ball.draw();
         ball.update();
-        ball.collisonDetect();
+        ball.collisionDetect();
     }
 
     requestAnimationFrame(loop);
