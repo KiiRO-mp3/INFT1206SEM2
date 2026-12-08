@@ -42,19 +42,19 @@ class Ball {
     //this will allow the ball to bounce on the edges
     update(){
         if (this.x + this.size >= width) {
-            this.velx = -Math.abs(this.velX);
+            this.velX = -Math.abs(this.velX);
 
         }
 
         if (this.x - this.size <= 0){
-            this.velx = Math.abs(this.velX);
+            this.velX = Math.abs(this.velX);
         }
 
         if (this.y - this.size >= height){
-            this.velY = Math.abs(this.velY)
+            this.velY = Math.abs(this.velY);
         }
         if (this.y - this.size <=0) {
-            this.velY = Math.abs(this.velY)
+            this.velY = Math.abs(this.velY);
         }
             
 
@@ -102,11 +102,11 @@ function loop() {
 
     for (const ball of balls) {
         ball.draw();
-        ball.update()
+        ball.update();
         ball.collisonDetect();
     }
 
-    requestAnimationFrame(Loop);
+    requestAnimationFrame(loop);
 }
 
 loop();
